@@ -85,8 +85,8 @@ from langchain.memory import ConversationBufferMemory
 
 # Configuración de la sesión AWS
 session = boto3.Session(
-    aws_access_key_id='AKIAST6S7QYEFSCT66IA',
-    aws_secret_access_key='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',
+    aws_access_key_id='ACCES_KEY_ID',
+    aws_secret_access_key='SECRET_KEY_ID',
     region_name='eu-west-2'  # Cambia a la región en la que está el modelo
 )
 
@@ -98,7 +98,7 @@ llm = BedrockLLM(model_id='meta.llama3-8b-instruct-v1:0', client=bedrock_client)
 
 # Configuración del recuperador de información
 retriever = AmazonKnowledgeBasesRetriever(
-    knowledge_base_id="RMMPKL6PBQ",
+    knowledge_base_id="KNOWLEDHGE_ID",
     retrieval_config={"vectorSearchConfiguration": {"numberOfResults": 4}},
 )
 
