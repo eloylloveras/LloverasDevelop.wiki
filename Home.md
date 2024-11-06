@@ -51,7 +51,7 @@ Specially:
 > [!NOTE]  
 > This role will be created "Automatically" creating the Knlowledge Base, my recommendation is to change the default name for a customize one. 
 
-* {name of knowledge}knowledgebase 
+* {type of knowledge}KnowledgeBaseRole
 
 <br>
 <br>
@@ -63,10 +63,18 @@ Specially:
 > [!IMPORTANT]  
 > To set up the first two services we need to **LOG IN** with **AmazonBedrock** user , we can't do it with root. 
 
-## S3 BCUKET 
+### S3 BCUKET 
 
+* Go to Amazon S3 and create a Bucket, let all the configuration by default.  [I named it: **_knowledgerepositorybucket_**]
 
+### BEDROCK KNOWLEDGE BASE
+* Go to Amazon Bedrock
+* Go to 'Knowledge Bases' in 'Builder tools' left menu
+* Create Knowledge Base
 
+1. Name it. (I named it: **_medicalknolwedgebase_**)
+2. *Iam permissions*, Create and use a new service Role, named if you want. (I named it **_MedicalBedrockKnowledgeBaseRole_**)
+3. *Choose data source* , Amazon S3 
 
 <br>
 <br>
