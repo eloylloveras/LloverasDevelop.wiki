@@ -46,7 +46,6 @@ Specially:
 * from **langchain_aws** import **BedrockLLM, ChatBedrock, AmazonKnowledgeBasesRetriever**
 * from **langchain.memory** import **ConversationBufferMemory**
 <br>
-<br>
 
 ***
 
@@ -110,6 +109,9 @@ Specially:
 <br> 6. S3 URI, here we select the previous Bucket created: st3://**knowledgerepositorybucket**
 <br> 7. Select Titan Text Embedding v2 (We need previous acces to this model)
 <br> 8. Check And Crete. (If AmazonBedrock have all his permissions correctly, in a few minutes it will successfully create the Knowledge Base. )
+
+<br>
+<br>
 
 ### SAGEMAKER
 > [!WARNING]  
