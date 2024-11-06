@@ -193,11 +193,13 @@ conversation = ConversationalRetrievalChain.from_llm(
     verbose=False,
 )
 
-prompt="Que pilar, hablava sobre la medicina?"
+# PREGUNTAR DIRECTAMENTE 
+
+prompt="Que pilar, Habla sobre la medicina?"
 
 prompt_template = f"""
     <|begin_of_text|>
-        <|start_header_id|>system<|end_header_id|>Eres una IA experta en Geografia<|eot_id|>
+        <|start_header_id|>system<|end_header_id|>Eres una IA para ayudar a recopilar informacion de la base de datos de informacion<|eot_id|>
         <|start_header_id|>user<|end_header_id|>{prompt}<|eot_id|>
         <|start_header_id|>assistant<|end_header_id|>
         """
@@ -205,6 +207,8 @@ prompt_template = f"""
 resultado = conversation.invoke(prompt_template)
 respuesta = resultado['answer']
 
+
+# CHAT 
 
 # Bucle para un chat constante
 while True:
@@ -217,7 +221,7 @@ while True:
     # Formateo del prompt_template
     prompt_template = f"""
     <|begin_of_text|>
-        <|start_header_id|>system<|end_header_id|>Eres una IA experta en Geografía<|eot_id|>
+        <|start_header_id|>system<|end_header_id|>Eres una IA para ayudar a recopilar informacion de la base de datos de informacion<|eot_id|>
         <|start_header_id|>user<|end_header_id|>{prompt}<|eot_id|>
         <|start_header_id|>assistant<|end_header_id|>
     """
