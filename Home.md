@@ -1,16 +1,31 @@
 > Created by @Eloy Lloveras Gil - 11/2024
 
+
+<div align="center"><img src="https://github.com/user-attachments/assets/d6dae202-f422-42e4-9dd7-f44364692511" width="500" height="500"/></div>
+
+
+
 <br>
 
 ***
 
+> [!NOTE]  
+> When Creating the Amazon Web Service Account, **SAVE** the **aws_access_key_id** and **aws_secret_access_key**
+
 > [!CAUTION]
-> **Titan Text Embedding V2** is available in **ca-central-1** while **Llama-3-8B-Instruct** is available in **eu-west-2**
+> **Titan Text Embedding V2** is available in **ca-central-1** while **Llama-3-8B-Instruct** is available in **eu-west-2**, we will activate the Llama3 in the EU server and then we change to CA where we're going to work. 
 >  (The _Models Regions_ page states that Titan is available in EU , but it does not currently work there.  WEB: https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html)
+
+> [!IMPORTANT]  
+> We are gona work in CA servers, just acivate Llama3 model in EU-WEST-2 (LONDON) and change to CA-CENTRAL-1 (CANADA)
+
+> [!WARNING]  
+> Some of the libraries from LangChain that we are gonna use are deprecated or will be deprecated soon, recommend to check new versions. 
+
 
 ## SUMMARY
 
-This document explains how to set up a Retrieval-Augmented Generation (RAG) system with conversational memory and knowledge from documents using Amazon Web Services.
+This document explains how to set up a *Retrieval-Augmented Generation (RAG) system with conversational memory and knowledge from documents* using Amazon Web Services.
 
 
 We will need to set up the following services:
@@ -22,6 +37,7 @@ We will need to set up the following services:
 * **_SageMaker_** (JupyterLab, programming-environment. (We willset up a Python 3.12 kernel, the default version is 3.1))
 
 <br>
+
 
 We will use **_LangChain_** library with **_Python_** to integrate all these services together.
 
@@ -39,6 +55,9 @@ Specially:
 ### USERS 
 > [!IMPORTANT] 
 > **Amazon Bedrock** must have the following permissions {_**Admin Access**_, **_Amazon Bedrock Full Access_**, **_IAMFull Access_**, **_S3 Full Access_**, **_Security Policy Full Access_** }
+
+> [!IMPORTANT] 
+> **Amazon Bedrock** must have password
 
 * ROOT
 * AmazonBedrock  
@@ -59,30 +78,83 @@ Specially:
 ***
 
 ## SETTING UP THE SERVICES 
-
 > [!IMPORTANT]  
-> To set up the first two services we need to **LOG IN** with **AmazonBedrock** user , we can't do it with root. 
+> All this services will be create this in the **ca-central-1**
+
+### CLOUDWATCH LOGS 
+{ IN DEVELOPMENT }
+
+<br>
+
 
 ### S3 BCUKET 
+> [!IMPORTANT]  
+> Need to **LOG IN** with **AmazonBedrock** user to configure this service , we can't do it with root. 
 
 * Go to Amazon S3 and create a Bucket, let all the configuration by default.  [I named it: **_knowledgerepositorybucket_**]
 
-### BEDROCK KNOWLEDGE BASE
+<br>
+
+### BEDROCK KNOWLEDGE BASE 
+> [!IMPORTANT]  
+> Need to **LOG IN** with **AmazonBedrock** user to configure this service , we can't do it with root. 
+
 * Go to Amazon Bedrock
 * Go to 'Knowledge Bases' in 'Builder tools' left menu
-* Create Knowledge Base
+* Create Knowledge Base:
+<br> 1. Name it. (I named it: **_medicalknolwedgebase_**)
+<br> 2. IAM permissions, Create and use a new service Role, named if you want. (I named it **_MedicalBedrockKnowledgeBaseRole_**) (it give us perm to use Titan Text V2)
+<br> 3. Choose data source , Amazon S3 
+<br> 4. Add Logs, To Amazon Watch Logs, select the previous created Logs
+<br> 5. Data Source , named if you want (I name it *DataSourceMedicalKnowledgeBase01*) 
+<br> 6. S3 URI, here we select the previous Bucket created: st3://**knowledgerepositorybucket**
+<br> 7. Select Titan Text Embedding v2 (We need previous acces to this model)
+<br> 8. Check And Crete. (If AmazonBedrock have all his permissions correctly, in a few minutes it will successfully create the Knowledge Base. )
 
-1. Name it. (I named it: **_medicalknolwedgebase_**)
-2. *Iam permissions*, Create and use a new service Role, named if you want. (I named it **_MedicalBedrockKnowledgeBaseRole_**)
-3. *Choose data source* , Amazon S3 
+### SAGEMAKER
+> [!WARNING]  
+> JupyterLab 3 notebooks on SageMaker Studio Classic will reach end of support on December 31, 2024. (54 days, 14 hours, 20 minutes)
+We will automatically migrate all accounts to the new Studio experience, featuring JupyterLab 4-based notebooks, in phased rollouts before this date. You can manually migrate to the new Studio before this date and take advantage of the updated features. Your EFS data will automatically be available in the new Studio.
 
-<br>
+> [!IMPORTANT]  
+> *RELOGIN with ROOT account*
+
+* Go to Amazon SageMaker
+* Navigate to *Notebooks* in Applications and IDEs
+* Create a Notebook Instance.
+<br> 1. Named it if you want. (I named it **_BedrockDevelopment_**)
+<br> 2. Let all the other by default.
+<br> 3. Create button.
+* Once created, in the Notebook Instances page, click on 'Open JupyterLab'
+<br> 1. Open a Terminal 
+<br> 2. Follow these commands: 
+
+```console
+sh-4.2$ conda create -n python3.12_env python=3.12
+sh-4.2$ source activate python3.12_env
+(python3.12_env) sh-4.2$ pip install ipykernel
+(python3.12_env) sh-4.2$ python -m ipykernel install --user --name python3.12_env --dispaly-name "Python3.12"
+
+```
+<br> 3. When creating a Jupyter Notebook we will select the Python3.12 kernel .
+<br> 4. Install the necessary libraries *_boto3_* , *_langchain_* , *_langchain_aws_*
+
+<br> 
 <br>
 
 ***
 
 
-## RAG CODE with MEMORY AND KNOWLEDGE
+
+## CODE 
+
+> [!NOTE]  
+> Check this page to know where to get the KEYS: https://www.msp360.com/resources/blog/how-to-find-your-aws-access-key-id-and-secret-access-key/
+
+1 . We need to go to our Amazon Web Service Account and get the following data:
+ * AWS Access Key ID
+ * AWS Secret Access Key
+ * Knowledge Base ID
 
 
 ```python 
