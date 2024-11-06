@@ -1,0 +1,151 @@
+> Created by @Eloy Lloveras Gil - 11/2024
+
+<br>
+
+***
+
+> [!CAUTION]
+> **Titan Text Embedding V2** is available in **ca-central-1** while **Llama-3-8B-Instruct** is available in **eu-west-2**
+>  (The _Models Regions_ page states that Titan is available in EU , but it does not currently work there.  WEB: https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html)
+
+## SUMMARY
+
+This document explains how to set up a Retrieval-Augmented Generation (RAG) system with conversational memory and knowledge from documents using Amazon Web Services.
+
+
+We will need to set up the following services:
+
+* **_Amazon S3 bucket_** (we will upload the files here)
+* **_Bedrock Knowledge Base_** (Create a Knowledge base from an S3 Bucket)
+* **_AI Models from Bedrock_** (Llama and Titan)
+* **_CloudWatch_** (Logs)
+* **_SageMaker_** (JupyterLab, programming-environment. (We willset up a Python 3.12 kernel, the default version is 3.1))
+
+<br>
+
+We will use **_LangChain_** library with **_Python_** to integrate all these services together.
+
+Specially: 
+* from **langchain.chains** import **ConversationalRetrievalChain**
+* from **langchain_aws** import **BedrockLLM, ChatBedrock, AmazonKnowledgeBasesRetriever**
+* from **langchain.memory** import **ConversationBufferMemory**
+<br>
+<br>
+
+***
+
+## SETTING UP THE ENVIRONMENT
+
+### USERS 
+> [!IMPORTANT] 
+> **Amazon Bedrock** must have the following permissions {_**Admin Access**_, **_Amazon Bedrock Full Access_**, **_IAMFull Access_**, **_S3 Full Access_**, **_Security Policy Full Access_** }
+
+* ROOT
+* AmazonBedrock  
+
+### GROUPS
+
+* BEDROCK { With a AmazonBedrockFullAccess Policy}
+
+### ROLES
+> [!NOTE]  
+> This role will be created "Automatically" creating the Knlowledge Base, my recommendation is to change the default name for a customize one. 
+
+* {name of knowledge}knowledgebase 
+
+<br>
+<br>
+
+***
+
+## SETTING UP THE SERVICES 
+
+> [!IMPORTANT]  
+> To set up the first two services we need to **LOG IN** with **AmazonBedrock** user , we can't do it with root. 
+
+## S3 BCUKET 
+
+
+
+
+<br>
+<br>
+
+***
+
+
+## RAG CODE with MEMORY AND KNOWLEDGE
+
+
+```python 
+import boto3
+from langchain.chains import ConversationalRetrievalChain
+from langchain_aws import BedrockLLM, ChatBedrock, AmazonKnowledgeBasesRetriever
+from langchain.memory import ConversationBufferMemory
+
+# Configuración de la sesión AWS
+session = boto3.Session(
+    aws_access_key_id='AKIAST6S7QYEFSCT66IA',
+    aws_secret_access_key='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',
+    region_name='eu-west-2'  # Cambia a la región en la que está el modelo
+)
+
+
+bedrock_client = session.client(service_name='bedrock-runtime')
+
+# Configuración del modelo LLM
+llm = BedrockLLM(model_id='meta.llama3-8b-instruct-v1:0', client=bedrock_client)
+
+# Configuración del recuperador de información
+retriever = AmazonKnowledgeBasesRetriever(
+    knowledge_base_id="RMMPKL6PBQ",
+    retrieval_config={"vectorSearchConfiguration": {"numberOfResults": 4}},
+)
+
+# Configuración de la memoria conversacional
+memory = ConversationBufferMemory(memory_key="chat_history", return_messages=True)
+
+# Creación del chain conversacional con recuperación utilizando from_llm
+conversation = ConversationalRetrievalChain.from_llm(
+    llm=llm,
+    retriever=retriever,
+    memory=memory,
+    verbose=False,
+)
+
+prompt="Que pilar, hablava sobre la medicina?"
+
+prompt_template = f"""
+    <|begin_of_text|>
+        <|start_header_id|>system<|end_header_id|>Eres una IA experta en Geografia<|eot_id|>
+        <|start_header_id|>user<|end_header_id|>{prompt}<|eot_id|>
+        <|start_header_id|>assistant<|end_header_id|>
+        """
+
+resultado = conversation.invoke(prompt_template)
+respuesta = resultado['answer']
+
+
+# Bucle para un chat constante
+while True:
+    # Entrada del usuario
+    prompt = input("Usuario: ")
+    if prompt.lower() in ["salir", "exit", "quit"]:
+        print("Chat terminado.")
+        break
+
+    # Formateo del prompt_template
+    prompt_template = f"""
+    <|begin_of_text|>
+        <|start_header_id|>system<|end_header_id|>Eres una IA experta en Geografía<|eot_id|>
+        <|start_header_id|>user<|end_header_id|>{prompt}<|eot_id|>
+        <|start_header_id|>assistant<|end_header_id|>
+    """
+
+    # Generación de la respuesta
+    resultado = conversation.invoke(prompt_template)
+    respuesta = resultado['answer']
+
+    # Mostrar la respuesta
+    print(f"IA: {respuesta}")
+```
