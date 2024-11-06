@@ -1,5 +1,19 @@
 > Created by @Eloy Lloveras Gil - 11/2024
 
+> [!TIP]
+> Links d'ajuda pel desenvolupador: <br> &emsp; Docs: https://docs.google.com/document/d/1Fi4HMHCODCWg_0cEiI9tFd-iYiySBT6Ft2TkvWI38gg/edit?usp=sharing 
+
+
+> [!IMPORTANT]
+> NECESITAREM TENIR: <BR>      Aplicatiu <BR>      Documentació de l'Aplicatiu (estarà tot centralitzat en un GitHub)<BR>      Guidelines de compliment documentades. Informes que detallin quines mesures de seguretat s'han implementat, auditories de l'aplicació d'aquestes i registres que l'equip té la formació necessària (Documentades en el GitHub) <BR>      Documentar una prevenció de riscos<BR> <BR>      Presentació del Projecte<BR>
+
+> [!CAUTION]
+> Coses a tenir en compte: <BR>      Si l'usuari parla amb la IA, s'ha d'informar a aquest que està parlant amb una IA per complir amb la llei de **Transparència de la EU AI Act** <BR>      L'Aplicatiu tindrà una validació final humana al 100% per complir amb la llei **EU AI Act de Supervisió Humana** . <BR>      S'han de documentar les fases de proves (totes documentades) per poder complir amb **l'Avaluació i Mitigació de Riscos de la EU AI Act** <BR>      S'han de guardar logs (segons la **ISO 27001** entre 1 i 3 anys) <BR>      Informar els usuaris que les seves dades seran retingudes per complir amb la llei de **GDPR Europea** <BR>      Sistemes IA d'alt risc com ara una aplicació mèdica han de tenir un registre clar de les seves decisions, models i dades utilitzades per al seu entrenament per complir amb la llei **Traçabilitat i emmagatzematge de dades de la EU AI Act**.
+
+
+
+
+
 
 <div align="center"><img src="https://github.com/user-attachments/assets/d6dae202-f422-42e4-9dd7-f44364692511" width="500" height="500"/></div>
 
