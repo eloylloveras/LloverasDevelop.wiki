@@ -28,7 +28,7 @@ The project is divided in 3 phases given a patientID:
 
 The Phases are structured by the following: 
 * Prompt Template 
-* Generic Method to comunicate to the model provided with his Phase correspondant Bedrock Knowledge Base ID
+* Generic Method to comunicate to the model provided with his Phase Prompt Template and his correspondant Bedrock Knowledge Base ID
 * Answer 
 
 <br>
