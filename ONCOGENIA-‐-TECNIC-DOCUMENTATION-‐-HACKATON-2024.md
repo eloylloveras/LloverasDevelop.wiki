@@ -58,23 +58,221 @@ We will use the following libraries using **_Python_** as the program lenguage t
 ### Summary 
 1. With the Patient ID provided ("In the code is a variable but the main ideal is to have a Python Flask Aplication with a UI Interface") we will search his medical report on the **[DAT30_01](https://us-west-2.console.aws.amazon.com/bedrock/home?region=us-west-2#/knowledge-bases:~:text=%2D-,DAT30_01,-Disponible)** with Knowledge Base id '9LU9RAZUQL' provided with the knowledge from bucket **BASE30/[DAT30_01/](https://us-west-2.console.aws.amazon.com/s3/buckets/data-clinic-hackathon-2024?region=us-west-2&bucketType=general&prefix=BASE30/DAT30_01/&showversions=false)**.
 
-1. With the medical report from the patient and the promp template from Phase1 (Phase1-Prompt-Template documented at the end of the document)
+1. With the medical report from the patient and the promp template from Phase1 (Phase1-Prompt-Template documented at the end of the document) we will generate a Summary in XML format (In xml format to get the variables more eazy and at the same time to provide a more easy comprehension to the AI Model). 
+
+1. With the Summary in XML format we will generate the same summary but in Natural Lenguage. (This one is gona be provided to the doctor)
 
 
 
 ## PROMPT TEMPLATES
-# PHASE1
+### Prompt PHASE1
 ***
 ```python
-# COLLECT FILENAMES FROM FOLDER
-BUCKET01_PATH = "BASE30/DAT30_01/"
+prompt = f"""
+Como Oncologa Experta a partir de un curso clínico (<CURSOCLINICO>) extrae la siguiente información y realiza un resumen de los datos clínicos en formato xml escribiendo para cada párrafo la información de cada sección. resumen,antecedentes_personales, intervenciones_quirurgicas,habitos_toxicos, ocupacion,social, antecedentes_cancer, historia_oncologica, pruebas_diagnosticas, estado_actual, exploracion_fisica.Debes mantener el nombre de los campos exactamente como se solicita en el prompy.
+ 
 
-s3_client = boto3.client('s3')
-paginator = s3_client.get_paginator('list_objects')
-response_iterator = paginator.paginate(Bucket=BUCKET_NAME, Prefix=BUCKET01_PATH)
-for res in response_iterator:
-    conts = res['Contents']
-    keys =  [cont['Key'] for cont in conts]
-    break
-    
-file_names = [key.split("/")[-1] for key in keys]```
+Te detallo lo que queremos que indiques para los ParametrizacionGuideline:("PS": "Informar de los PS que se escriben en las notas clínicas","Estadio": "Informar de los estadios que se escriben en las notas clínicas, aunque no especifique la paralabra estadio;"si no encuentras un valor solicitado, escribe NULL").
+<data>
+<resumen>
+<Sexo></Sexo>
+<Edad></Edad>
+<Fecha_Diagnostico></Fecha_Diagnostico>
+<Localizacion></Localizacion>
+<Subtipo>Informar si es SCLC/CPCP, NSCLC/CPCNP o NULL</Subtipo>
+<Histologia></Histologia>
+<PSActual>Informar del PS o ECOG</PSActual>
+<Tabaquismo></Tabaquismo>
+<LocalizacionTumor></LocalizacionTumor>
+<TNM></TNM>
+<EstadioInicial></EstadioInicial>
+<EstadioActual></EstadioActual>
+<mestastasi></mestastasi>
+<PerfilMolecular></PerfilMolecular>
+<PDL1></PDL1>
+</resumen>
+ 
+<antecedentes_personales>
+<alergias></alergias>
+<enfermedades>
+<endocrinas></endocrinas>
+<digestivas></digestivas>
+<neurologicas></neurologicas>
+<reumatologicas></reumatologicas>
+<infecciosas></infecciosas>
+<oncologicas></oncologicas>
+<hematologicas></hematologicas>
+<hepaticas></hepaticas>
+<renales></renales>
+<dermatologicas></dermatologicas>
+<oftalmologicas></oftalmologicas>
+<otorrinolaringologicas></otorrinolaringologicas>
+<ginecologicas></ginecologicas>
+<urologicas></urologicas>
+<psiquiatricas></psiquiatricas>
+<traumatologicas></traumatologicas>
+<respiratorias></respiratorias>
+<cardiovasculares></cardiovasculares>
+<autoinmunes></autoinmunes>
+<trasplante></trasplante>
+</enfermedades>
+<intervenciones_quirurgicas></intervenciones_quirurgicas>
+<medicacion_habitual></medicacion_habitual>
+</antecedentes_personales>
+ 
+<habitos_toxicos>
+<tabaco>
+<fumador>activo/exfumador/no_fumador</fumador>
+<paquetes_ano></paquetes_ano>
+<tipo>
+<item>rubio</item>
+<item>negro</item>
+<item>puritos</item>
+<item>puros</item>
+</tipo>
+<otros>
+<cannabis>true</cannabis>
+<cig_electronico>false</cig_electronico>
+</otros>
+<exposicion_pasiva>false</exposicion_pasiva>
+</tabaco>
+<alcohol>true</alcohol>
+</habitos_toxicos>
+ 
+<ocupacion></ocupacion>
+ 
+<social>
+<iabvd_independiente_actividades_basicas_vida_diaria></iabvd_independiente_actividades_basicas_vida_diaria>
+<convivencia></convivencia>
+</social>
+ 
+<antecedentes_cancer>
+<personales></personales>
+<familiares>
+<parentesco></parentesco>
+<diagnostico></diagnostico>
+</familiares>
+</antecedentes_cancer>
+ 
+<historia_oncologica>
+<inicio_clinico_enfermedad>
+<sintoma>informa si es sintoma, hallazgo o diagnostico</sintoma>
+<fecha></fecha>
+</inicio_clinico_enfermedad>
+<pruebas_diagnosticas>
+<analitica_sangre>
+<marcadores_tumorales></marcadores_tumorales>
+<fecha></fecha>
+</analitica_sangre>
+<rx_torax>
+<resultado></resultado>
+<fecha></fecha>
+</rx_torax>
+<tc_tap>
+<resultado></resultado>
+<fecha></fecha>
+</tc_tap>
+<tc_rm_cerebral>
+<resultado></resultado>
+<fecha></fecha>
+</tc_rm_cerebral>
+<pet_tc>
+<resultado></resultado>
+<fecha></fecha>
+</pet_tc>
+<funcion_respiratoria>
+<fev1></fev1>
+<cvf></cvf>
+<fev1_cvf></fev1_cvf>
+<dlco></dlco>
+<prueba_broncodilatadora>false</prueba_broncodilatadora>
+<fecha></fecha>
+</funcion_respiratoria>
+<broncoscopia>
+<resultado></resultado>
+<fecha></fecha>
+</broncoscopia>
+<ebus>
+<resultado></resultado>
+<fecha></fecha>
+</ebus>
+<mediastinoscopia>
+<resultado></resultado>
+<fecha></fecha>
+</mediastinoscopia>
+<biopsia>
+<resultado></resultado>
+<fecha></fecha>
+</biopsia>
+<anatomia_patologica>
+<fecha></fecha>
+<histologia></histologia>
+<perfil_ihc></perfil_ihc>
+</anatomia_patologica>
+<estudio_molecular>
+<fecha></fecha>
+<ngs></ngs>
+<resultado></resultado>
+</estudio_molecular>
+<pd-l1>
+<porcentaje></porcentaje>
+<fecha></fecha>
+</pd-l1>
+</pruebas_diagnosticas>
+</historia_oncologica>
+ 
+<estado_actual>
+<sintomas>
+<disnea></disnea>
+<tos></tos>
+<hemoptisis></hemoptisis>
+<dolor_toracico></dolor_toracico>
+<sintomas_generales>
+<astenia></astenia>
+<anorexia></anorexia>
+<fiebre></fiebre>
+<sudoracion></sudoracion>
+</sintomas_generales>
+<ecog_performance_status></ecog_performance_status>
+</sintomas>
+<exploracion_fisica>
+<frecuencia_cardiaca></frecuencia_cardiaca>
+<saturacion_o2></saturacion_o2>
+<auscultacion></auscultacion>
+</exploracion_fisica>
+</estado_actual>
+</data>
+
+  $search_results$
+  
+<CURSOCLINICO>
+ {user_note}
+</CURSOCLINICO>
+"""
+```
+
+### Prompt PHASE2
+***
+<br>
+
+```python
+fase2_prompt_template = f""" 
+Eres una oncóloga con 20 años de experiencia. Utilizando las guidelines adjuntas como referencia y considerando los parámetros específicos del curso clínico proporcionado, elabora una propuesta de tratamiento detallada y razonada. Y añade recomendaciones basadas en las recomendaciones basadas en los sintomas que tiene el paciente o puede tener a partir del tratamiento propuesto. Desglosa cada decisión paso a paso, explicando la lógica detrás de cada recomendación y indica el documento y página del que extraes la información.
+
+{DATA}
+ $search_results$
+"""
+```
+<br>
+
+### Prompt PHASE3
+***
+
+```python
+fase2_prompt_template = f""" 
+Eres una oncóloga con 20 años de experiencia. Utilizando las guidelines adjuntas como referencia y considerando los parámetros específicos del curso clínico proporcionado, elabora una propuesta de tratamiento detallada y razonada. Y añade recomendaciones basadas en las recomendaciones basadas en los sintomas que tiene el paciente o puede tener a partir del tratamiento propuesto. Desglosa cada decisión paso a paso, explicando la lógica detrás de cada recomendación y indica el documento y página del que extraes la información.
+
+{DATA}
+ $search_results$
+"""
+```
