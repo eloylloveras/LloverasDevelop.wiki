@@ -56,7 +56,7 @@ We will use the following libraries using **_Python_** as the program lenguage t
 # PHASE SUMMARIES
 
 > [!IMPORTANT]
-> All the documents (Files, Buckets, Bedrock Bases) mentioned in the following phases summaries are documented with a legend after the phases explanation.
+> All the Files, Buckets, Bedrock Bases, Prompt Templates mentioned in the following phases summaries will be documented on the end of this document.
 
 <br>
 
