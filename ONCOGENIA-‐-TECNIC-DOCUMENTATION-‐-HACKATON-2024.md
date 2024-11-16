@@ -23,6 +23,7 @@ The project is divided in 3 phases given a patientID:
 2. **PHASE2:** With the data of the summary we obtain the cancer subtype and the stage and we propose a treatment based on European Guidlines EOMO plus we generate recomendations based on the Special Situations Guidlines.
 3. **PHASE3:** With clinical trials obtained as a JSON from the Website Clinical Trials.gov (https://clinicaltrials.gov/) and the summary obtainend in phase1 we will get a list of possible trials based on the patient. 
 
+
 <br>
 
 The Phases are structured by the following: 
@@ -68,12 +69,22 @@ We will use the following libraries using **_Python_** as the program lenguage t
 ### Summary
 1. With the Summary generated in phase1 in XML , we will save the following data: 
 * Subtipo
-* Estadio
+* EstadioActual
 * Metastasis
 
-2. We gona execute a decision tree based on the data obtained before to load the generic-method knowledge-base one or another data.  
-> If Estadio is between the numbers 1 then we will 
+2. We gona execute a decision tree based on the data obtained before to load one or another data to the generic-method knowledge base. 
+> If EstadioActual between the numbers 1 to 3 then we will load the knowledge base **EstadioGuidlines** with ID 'WKLGRLDZZS' with the knowledge provided by the **extrainfobucket**. 
 
+> If EstadioActual EQ 4 or Metastasis NOT EQ 'NULL' then we will check if Subtipo is 'SCLC' or 'NSCLCL'. If 'NSCLCL' then we will load the knowledge base **NSCLCL** with ID 'YCGTJ9OF2Q' provided with **guidlinesbucket/combinepdf** and **extendedguidlinebucket** knowledge, else we will load the **SCLC** with ID 'UK3QFV2VTK' provided with **guidlinesbucket/SCLC** and **extendedguidlinebucket** knowledge. 
+
+> If EstadioActual and Metastasis are NULL then we will finish the program with a message like: 'No se ha encontrado Estadio entonces imposible generar tratamineto' // 'No stage found so it is impossible to generate treatment'
+
+<br>
+
+## Document Legend
+1. [DOCUMENT NAME] - [IN WHAT BUCKET IS IT] - His content , why its imporant. 
+1. 
+1.
 
 
 ## PROMPT TEMPLATES
