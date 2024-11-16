@@ -69,6 +69,89 @@ We will use the following libraries using **_Python_** as the program lenguage t
 1. With the Generated-Summary in XML format we will make the same summary but in Natural Lenguage. (This one is gona be provided to the doctor)
 
 
+```python
+
+# COLLECT FILENAMES FROM FOLDER
+BUCKET01_PATH = "BASE30/DAT30_01/"
+
+s3_client = boto3.client('s3')
+paginator = s3_client.get_paginator('list_objects')
+response_iterator = paginator.paginate(Bucket=BUCKET_NAME, Prefix=BUCKET01_PATH)
+for res in response_iterator:
+    conts = res['Contents']
+    keys =  [cont['Key'] for cont in conts]
+    break
+    
+file_names = [key.split("/")[-1] for key in keys]
+
+# EXTRACT ID FROM FILENAME
+def extract_patient_id(filename):
+    # Expresión regular para capturar la cuarta secuencia numérica en el nombre del archivo
+    match = re.search(r'^\d+_\d+_\w+_\w+_(\d+)_\d+_\d+', filename)
+    if match:
+        return match.group(1)
+    return None
+
+# CREATE DICTIONARY OF USERID MAPPED TO FILENAME
+file_dict = {}
+for fname in file_names:
+    curr_id = extract_patient_id(fname)
+    file_dict[curr_id] = fname
+
+def read_txt_from_bucket(bucket_name, file_name):
+    try:
+        s3_client = boto3.client('s3')
+        
+        # Obtain S3 object
+        response = s3_client.get_object(Bucket=bucket_name, Key=file_name)
+
+        # Read the file content as bytes
+        content = response['Body'].read()
+
+        return content
+
+    except Exception as e:
+        print(f"Error al leer el archivo desde el bucket: {e}")
+        return None
+
+#  CODE TO GET USER ID INFORMATION FROM 01 
+
+user_note = read_txt_from_bucket(BUCKET_NAME, BUCKET01_PATH + file_dict[USER_ID])
+
+phase1_prompt_template = """ documented at the end of the document """
+
+def generate_response(query: str, model: str, prompt: str) -> str:
+
+    response = bedrock_agent_runtime_client.retrieve_and_generate(
+        input={
+            'text': query,
+        },
+        retrieveAndGenerateConfiguration={
+            'knowledgeBaseConfiguration': {
+                'knowledgeBaseId': KNOWLEDGE_BASE_ID,
+                'modelArn': model,
+                'generationConfiguration': {
+                    'promptTemplate': {
+                        'textPromptTemplate': prompt
+                    }
+                }
+            },
+            'type': 'KNOWLEDGE_BASE'
+        }
+    )
+
+    return response["output"]["text"]
+
+# GET THE NATURAL LENGUAGE SUMMARY
+summary_response_natural_lenguage = generate_response(query = "Give me the result in Natural Lenguage.", model = GENERATION_MODEL, prompt = phase1_prompt_template)
+DATA_NL = summary_response_natural_lenguage
+
+# GET THE SUMMARY IN XML FORMAT
+response = generate_response(query = "Answer must start with the <data> TAG , nothing else", model = GENERATION_MODEL, prompt = prompt )
+DATA = response
+
+```
+
 <br>
 
 ## PHASE 2
@@ -87,6 +170,65 @@ We will use the following libraries using **_Python_** as the program lenguage t
 
 3. Using the generic method **generate_response** we will comunicate with the model using the Phase 2 Prompt Template loaded with the data obtained befores and with the correspondant KNOWLEDGE_BASE_ID. 
 
+```python
+root = ET.fromstring(DATA)
+
+# Encontrar y obtener el valor de la etiqueta Subtipo
+subtipo = root.find('.//Subtipo').text
+print("Subtipo:", subtipo)
+
+estadio = root.find('.//EstadioActual').text
+print("Estadio:", estadio)
+
+metastasis = root.find('.//mestastasi').text
+print("Metastasis:", metastasis)
+
+fin_programa = False
+KNOWLEDGE_ID_GUIDLINES = "YCGTJ9OF2Q"
+if estadio == 'I' or estadio == 'II' or estadio == 'III':
+    KNOWLEDGE_ID_GUIDLINES = "WKLGRLDZZS"
+elif estadio == 'IV' or metastasis != 'NULL':
+    if 'SCLC' in subtipo:
+        KNOWLEDGE_ID_GUIDLINES = "UK3QFV2VTK"
+    else:
+        KNOWLEDGE_ID_GUIDLINES = "YCGTJ9OF2Q"
+else:
+    #KNOWLEDGE_ID_GUIDLINES = 'EXFAKCJDH9'
+    fin_programa = True
+    
+
+fase2_prompt_template = """ documented at the end of the document """
+
+if fin_programa:
+    print("No se ha encontrado Estadio entonces imposible generar tratamineto")
+else:
+    def generate_response2(query: str, model: str) -> str:
+
+        response = bedrock_agent_runtime_client.retrieve_and_generate(
+            input={
+                'text': query,
+            },
+            retrieveAndGenerateConfiguration={
+                'knowledgeBaseConfiguration': {
+                    'knowledgeBaseId': f'{str(KNOWLEDGE_ID_GUIDLINES)}',
+                    'modelArn': model,
+                    'generationConfiguration': {
+                        'promptTemplate': {
+                            'textPromptTemplate': fase2_prompt_template
+                        }
+                    }
+                },
+                'type': 'KNOWLEDGE_BASE'
+            }
+        )
+
+        return response["output"]["text"]
+    
+    response = generate_response2(query = "hola", model = GENERATION_MODEL)
+    DATA_2 = response
+
+```
+
 <br>
 
 ## PHASE 3
@@ -94,9 +236,54 @@ We will use the following libraries using **_Python_** as the program lenguage t
 1. Obtain the clinical trials as a JSON from the Website Clinical Trials.gov (https://clinicaltrials.gov/) and saved in the **clintrials** bucket.
 1. We will just comunicate to the model using the generic method 'generate_response' with the Phase 3 promp template and the knowledge base **clinical_trials** with ID '3ZL5WKBYIC' provided with **clintrials/trials_inclusion_exclusionTA (1).json** knowledge. 
 
+```python
+
+fase3_prompt_template = """ Documented at the end of the document """
+
+
+CLINICAL_TRIALS_KNOWLEDGE = '3ZL5WKBYIC'
+
+def generate_response2(query: str, model: str) -> str:
+
+    response = bedrock_agent_runtime_client.retrieve_and_generate(
+        input={
+            'text': query,
+        },
+        retrieveAndGenerateConfiguration={
+            'knowledgeBaseConfiguration': {
+                'knowledgeBaseId': f'{str(CLINICAL_TRIALS_KNOWLEDGE)}',
+                'modelArn': model,
+                'generationConfiguration': {
+                    'promptTemplate': {
+                        'textPromptTemplate': fase3_prompt_template
+                    }
+                }
+            },
+            'type': 'KNOWLEDGE_BASE'
+        }
+    )
+
+    return response["output"]["text"]
+
+response = generate_response2(query = "hola", model = GENERATION_MODEL)
+DATA_3 = response
+```
+
+## CODE TO GET ALL PHASES OUTPUTS
+```python 
+print("SUMMARY FOR THE DOCTOR\n")
+print(DATA_NL)
+print("\n==============================\n")
+print("TEXT FROM FASE 2\n")
+print(DATA_2)
+print("\n==============================\n")
+print("TEXT FROM FASE 3\n")
+print(DATA_3)
+```
+
 <br>
 
-## Document Legend or a table
+# DOCUMENT'S LEGEND
 1. [DOCUMENT NAME] - [IN WHAT BUCKET IS IT /name + id] - [HIS BEDROCK KNOWLEDGE BASE/name + id] His content , why its imporant. 
 1. 
 1.
