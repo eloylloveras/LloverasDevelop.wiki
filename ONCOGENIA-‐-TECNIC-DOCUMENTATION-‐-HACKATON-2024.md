@@ -20,7 +20,7 @@ This document explains how to set up a the _**Optimizing Precision Oncology in t
 
 The project is divided in 3 phases given a patientID:
 1. **PHASE1:** Consist in getting a summary from the clinic notes. (We will get the summary in XML format for his easiest treatment)
-2. **PHASE2:** With the data of the summary we obtain the cancer subtype and the stage and we propose a treatment based on European Guidlines EOMO plus we generate recomendations based on the Special Situations Guidlines.
+2. **PHASE2:** With the data of the summary we obtain the cancer subtype and the stage and we propose a treatment based on European Guidlines EOMO plus recomendations generated based on the Special Situations Guidlines.
 3. **PHASE3:** With clinical trials obtained as a JSON from the Website Clinical Trials.gov (https://clinicaltrials.gov/) and the summary obtainend in phase1 we will get a list of possible trials based on the patient. 
 
 
