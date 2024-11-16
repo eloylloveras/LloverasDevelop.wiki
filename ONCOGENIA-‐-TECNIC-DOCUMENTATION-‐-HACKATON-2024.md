@@ -60,7 +60,19 @@ We will use the following libraries using **_Python_** as the program lenguage t
 
 1. With the medical report from the patient and the promp template from Phase1 (Phase1-Prompt-Template documented at the end of the document) we will generate a Summary in XML format (In xml format to get the variables more eazy and at the same time to provide a more easy comprehension to the AI Model). 
 
-1. With the Summary in XML format we will generate the same summary but in Natural Lenguage. (This one is gona be provided to the doctor)
+1. With the Generated-Summary in XML format we will make the same summary but in Natural Lenguage. (This one is gona be provided to the doctor)
+
+<br>
+
+## PHASE 2
+### Summary
+1. With the Summary generated in phase1 in XML , we will save the following data: 
+* Subtipo
+* Estadio
+* Metastasis
+
+2. We gona execute a decision tree based on the data obtained before to load the generic-method knowledge-base one or another data.  
+> If Estadio is between the numbers 1 then we will 
 
 
 
