@@ -5,7 +5,6 @@
 > All documents related to this documentation are uploaded here: [insert-link-results-folder-from-amazon]. <br>
 > Our application has been programmed and validated following the legal requeriments documented on EUAIACTComplianceAndPolicyRecomendations. 
 
-
 ## 
 
 
@@ -14,7 +13,7 @@
 <br>
 
 
-## SUMMARY
+# SUMMARY
 
 This document explains how to set up a the _**Optimizing Precision Oncology in the Clinic Comprehensive Cancer Center with Generative AI**_ challenge proposed in the Event using Amazon Web Server (AWS) Services with a RAG structure.
 
@@ -53,15 +52,21 @@ We will use the following libraries using **_Python_** as the program lenguage t
 <br>
 
 
+# PHASE SUMMARIES
+
+> [!IMPORTANT]
+> All the documents (Files, Buckets, Bedrock Bases) mentioned in the following phases summaries will be documented with a legend after the phases explanaition.
+
+<br>
 
 ## PHASE 1
-
 ### Summary 
 1. With the Patient ID provided ("In the code is a variable but the main ideal is to have a Python Flask Aplication with a UI Interface") we will search his medical report on the **[DAT30_01](https://us-west-2.console.aws.amazon.com/bedrock/home?region=us-west-2#/knowledge-bases:~:text=%2D-,DAT30_01,-Disponible)** with Knowledge Base id '9LU9RAZUQL' provided with the knowledge from bucket **BASE30/[DAT30_01/](https://us-west-2.console.aws.amazon.com/s3/buckets/data-clinic-hackathon-2024?region=us-west-2&bucketType=general&prefix=BASE30/DAT30_01/&showversions=false)**.
 
-1. With the medical report from the patient and the promp template from Phase1 (Phase1-Prompt-Template documented at the end of the document) we will generate a Summary in XML format (In xml format to get the variables more eazy and at the same time to provide a more easy comprehension to the AI Model). 
+1. With the medical report from the patient and the promp template from Phase1 (Phase1-Prompt-Template documented at the end of the document) we will generate a Summary in XML format (In xml format to get the variables more easy and at the same time to provide a more easy comprehension to the AI Model) using the generic method **generate_response** and the KNOWLEDGE_BASE_ID 'EXFAKCJDH9' a Knowledge Base provided with Phase1 Examples. 
 
 1. With the Generated-Summary in XML format we will make the same summary but in Natural Lenguage. (This one is gona be provided to the doctor)
+
 
 <br>
 
@@ -79,10 +84,16 @@ We will use the following libraries using **_Python_** as the program lenguage t
 
 > If EstadioActual and Metastasis are NULL then we will finish the program with a message like: 'No se ha encontrado Estadio entonces imposible generar tratamineto' // 'No stage found so it is impossible to generate treatment'
 
+3. Using the generic method **generate_response** we will comunicate with the model using the Phase 2 Prompt Template loaded with the data obtained befores and with the correspondant KNOWLEDGE_BASE_ID. 
+
 <br>
 
-## Document Legend
-1. [DOCUMENT NAME] - [IN WHAT BUCKET IS IT] - His content , why its imporant. 
+## PHASE 3
+### Summary
+1. We will just comunicate to the model using the generic method 'generate_response' with the Phase 3 promp template and the knowledge base **clinical_trials** with ID '3ZL5WKBYIC' provided with **clintrials/trials_inclusion_exclusionTA (1).json** knowledge. 
+
+## Document Legend or a table
+1. [DOCUMENT NAME] - [IN WHAT BUCKET IS IT /name + id] - [HIS BEDROCK KNOWLEDGE BASE/name + id] His content , why its imporant. 
 1. 
 1.
 
