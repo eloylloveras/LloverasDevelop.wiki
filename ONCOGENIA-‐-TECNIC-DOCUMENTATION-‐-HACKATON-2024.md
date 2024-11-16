@@ -3,7 +3,7 @@
 
 > [!IMPORTANT]
 > All documents related to this documentation are uploaded here: [insert-link-results-folder-from-amazon]. <br>
-> Our application has been programmed and validated following the legal requeriments documented on EUAIACTComplianceAndPolicyRecomendations. 
+> Our application has been programmed and validated following the legal requeriments documented on EUAIACTComplianceAndPolicyRecomendations. <br>
 > You can found the final code names as 'app.ipynb' in : [INSERT DOCUMENT LINK]
 
 ## 
