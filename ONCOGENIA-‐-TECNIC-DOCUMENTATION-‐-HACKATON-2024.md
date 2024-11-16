@@ -24,7 +24,11 @@ The project is divided in 3 phases given a patientID:
 3. **PHASE3:** With clinical trials obtained as a JSON from the Website Clinical Trials.gov (https://clinicaltrials.gov/) and the summary obtainend in phase1 we will get a list of possible trials based on the patient. 
 
 <br>
+
 The Phases are structured by the following: 
+* Prompt Template 
+* Generic Method to comunicate to the model provided with his Phase correspondant Bedrock Knowledge Base ID
+* Answer 
 
 <br>
 
@@ -52,7 +56,7 @@ We will use the following libraries using **_Python_** as the program lenguage t
 ## PHASE 1
 
 ### Summary 
-
+With the Patient ID provided ("In the code is a variable but the main ideal is to have a Python Flask Aplication with a UI Interface") we will search his medical report on the **[DAT30_01](https://us-west-2.console.aws.amazon.com/bedrock/home?region=us-west-2#/knowledge-bases:~:text=%2D-,DAT30_01,-Disponible)** with Knowledge Base id '9LU9RAZUQL' provided with knowledge from bucket **BASE30/[DAT30_01/](https://us-west-2.console.aws.amazon.com/s3/buckets/data-clinic-hackathon-2024?region=us-west-2&bucketType=general&prefix=BASE30/DAT30_01/&showversions=false)** provided, 
 
 CODE
 ***
