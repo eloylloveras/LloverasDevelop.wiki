@@ -24,6 +24,9 @@ The project is divided in 3 phases given a patientID:
 3. **PHASE3:** With clinical trials obtained as a JSON from the Website Clinical Trials.gov (https://clinicaltrials.gov/) and the summary obtainend in phase1 we will get a list of possible trials based on the patient. 
 
 <br>
+The Phases are structured by the following: 
+
+<br>
 
 We will use the following services from Amazon Web Services:
 
@@ -42,8 +45,14 @@ We will use the following libraries using **_Python_** as the program lenguage t
 1. **xml.etree.ElementTree**
 1. **re**
  
-
 <br>
+
+
+
+## PHASE 1
+
+### Summary 
+
 
 CODE
 ***
