@@ -4,6 +4,7 @@
 > [!IMPORTANT]
 > All documents related to this documentation are uploaded here: [insert-link-results-folder-from-amazon]. <br>
 > Our application has been programmed and validated following the legal requeriments documented on EUAIACTComplianceAndPolicyRecomendations. 
+> You can found the final code names as 'app.ipynb' in : [INSERT DOCUMENT LINK]
 
 ## 
 
@@ -55,7 +56,7 @@ We will use the following libraries using **_Python_** as the program lenguage t
 # PHASE SUMMARIES
 
 > [!IMPORTANT]
-> All the documents (Files, Buckets, Bedrock Bases) mentioned in the following phases summaries will be documented with a legend after the phases explanaition.
+> All the documents (Files, Buckets, Bedrock Bases) mentioned in the following phases summaries are documented with a legend after the phases explanation.
 
 <br>
 
@@ -90,7 +91,10 @@ We will use the following libraries using **_Python_** as the program lenguage t
 
 ## PHASE 3
 ### Summary
+1. Obtain the clinical trials as a JSON from the Website Clinical Trials.gov (https://clinicaltrials.gov/) and saved in the **clintrials** bucket.
 1. We will just comunicate to the model using the generic method 'generate_response' with the Phase 3 promp template and the knowledge base **clinical_trials** with ID '3ZL5WKBYIC' provided with **clintrials/trials_inclusion_exclusionTA (1).json** knowledge. 
+
+<br>
 
 ## Document Legend or a table
 1. [DOCUMENT NAME] - [IN WHAT BUCKET IS IT /name + id] - [HIS BEDROCK KNOWLEDGE BASE/name + id] His content , why its imporant. 
@@ -98,8 +102,8 @@ We will use the following libraries using **_Python_** as the program lenguage t
 1.
 
 
-## PROMPT TEMPLATES
-### Prompt PHASE1
+# PROMPT TEMPLATES
+## Prompt PHASE1
 ***
 ```python
 prompt = f"""
@@ -285,7 +289,7 @@ Te detallo lo que queremos que indiques para los ParametrizacionGuideline:("PS":
 """
 ```
 
-### Prompt PHASE2
+## Prompt PHASE2
 ***
 <br>
 
@@ -299,7 +303,7 @@ Eres una oncóloga con 20 años de experiencia. Utilizando las guidelines adjunt
 ```
 <br>
 
-### Prompt PHASE3
+## Prompt PHASE3
 ***
 
 ```python
@@ -310,3 +314,9 @@ Eres una oncóloga con 20 años de experiencia. Utilizando las guidelines adjunt
  $search_results$
 """
 ```
+
+
+<br>
+
+
+
