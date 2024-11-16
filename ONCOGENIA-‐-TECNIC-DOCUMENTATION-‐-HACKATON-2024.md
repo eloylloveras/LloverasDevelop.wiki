@@ -56,9 +56,14 @@ We will use the following libraries using **_Python_** as the program lenguage t
 ## PHASE 1
 
 ### Summary 
-With the Patient ID provided ("In the code is a variable but the main ideal is to have a Python Flask Aplication with a UI Interface") we will search his medical report on the **[DAT30_01](https://us-west-2.console.aws.amazon.com/bedrock/home?region=us-west-2#/knowledge-bases:~:text=%2D-,DAT30_01,-Disponible)** with Knowledge Base id '9LU9RAZUQL' provided with knowledge from bucket **BASE30/[DAT30_01/](https://us-west-2.console.aws.amazon.com/s3/buckets/data-clinic-hackathon-2024?region=us-west-2&bucketType=general&prefix=BASE30/DAT30_01/&showversions=false)** provided, 
+1. With the Patient ID provided ("In the code is a variable but the main ideal is to have a Python Flask Aplication with a UI Interface") we will search his medical report on the **[DAT30_01](https://us-west-2.console.aws.amazon.com/bedrock/home?region=us-west-2#/knowledge-bases:~:text=%2D-,DAT30_01,-Disponible)** with Knowledge Base id '9LU9RAZUQL' provided with the knowledge from bucket **BASE30/[DAT30_01/](https://us-west-2.console.aws.amazon.com/s3/buckets/data-clinic-hackathon-2024?region=us-west-2&bucketType=general&prefix=BASE30/DAT30_01/&showversions=false)**.
 
-CODE
+1. With the medical report from the patient and the promp template from Phase1 (Phase1-Prompt-Template documented at the end of the document)
+
+
+
+## PROMPT TEMPLATES
+# PHASE1
 ***
 ```python
 # COLLECT FILENAMES FROM FOLDER
