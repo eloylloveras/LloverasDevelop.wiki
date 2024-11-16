@@ -9,7 +9,7 @@
 ## 
 
 
-<div align="center"><img src="https://github.com/user-attachments/assets/d6dae202-f422-42e4-9dd7-f44364692511" width="500" height="500"/></div>
+<div align="center"><img src="https://github.com/user-attachments/assets/725f8758-59f2-4a0e-8a61-9fcaec256576" width="500" height="500"/></div>
 
 <br>
 
